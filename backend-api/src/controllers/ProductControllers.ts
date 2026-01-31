@@ -57,7 +57,7 @@ export class ProductControllers {
       if (!id) {
         return res.status(400).json({ message: "ID requerido" });
       }
-      const product = await this.service.getProductById(id);
+      const product = await this.service.getProductById(id as string);
 
       if (!product) {
         return res.status(404).json({ message: "Producto no encontrado" });
@@ -78,8 +78,8 @@ export class ProductControllers {
       delete updates.image;
       updates.price = Number(updates.price);
       updates.stock = Number(updates.stock);
-      const productUpdated = await this.service.updateProduct(id, updates);
-      const productUpdatedImage = await this.updateImage(id, req.file!);
+      const productUpdated = await this.service.updateProduct(id as string, updates);
+      const productUpdatedImage = await this.updateImage(id as string, req.file!);
 
       return res
         .status(200)
@@ -100,7 +100,7 @@ export class ProductControllers {
       if (!id) {
         return res.status(400).json({ message: "ID requerido" });
       }
-      await this.service.deleteProduct(id);
+      await this.service.deleteProduct(id as string);
       return res
         .status(200)
         .json({ message: "Producto eliminado correctamente" });

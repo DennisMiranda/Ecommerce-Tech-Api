@@ -83,10 +83,11 @@ export class UserControllers {
   public obtenerUsuarioPorUid = async (req: Request, res: Response) => {
     try {
       const uid = req.params.uid;
+      
       if (!uid) {
         return res.status(400).json({ error: "Falta el parámetro 'Uid'" });
       }
-      const usuario = await this.service.obtener(uid);
+      const usuario = await this.service.obtener(uid as string);
       if (!usuario) {
         return res.status(404).json({ error: "Usuario no encontrado" });
       }

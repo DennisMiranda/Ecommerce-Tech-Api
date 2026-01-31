@@ -1,7 +1,7 @@
 import { Router } from "express";
 import { CartControllers } from "../controllers/CartControllers.js";
 
-const router = Router();
+const router:Router = Router();
 const controllers = new CartControllers();
 
 router.post("/cart", controllers.createCart);

@@ -1,7 +1,7 @@
-import Router from "express";
+import {Router} from "express";
 import { searchController } from "../controllers/searchComtroller.js";
 
-const router = Router();
+const router:Router = Router();
 const controllers = new searchController();
 
 // Rutas de búsqueda de productos por keyUp

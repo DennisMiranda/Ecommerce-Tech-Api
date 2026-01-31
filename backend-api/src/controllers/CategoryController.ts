@@ -51,7 +51,7 @@ export class CategoryController {
       if (!id) {
         return res.status(400).json({ message: "ID requerido" });
       }
-      const category = await this.service.getCategoryById(id);
+      const category = await this.service.getCategoryById(id as string);
 
       if (!category) {
         return res.status(404).json({ message: "Categoría no encontrada" });
@@ -71,7 +71,7 @@ export class CategoryController {
       if (!id) {
         return res.status(400).json({ message: "ID requerido" });
       }
-      const categoryUpdated = await this.service.updateCategory(id, updates);
+      const categoryUpdated = await this.service.updateCategory(id as string, updates);
 
       return res
         .status(200)
@@ -92,7 +92,7 @@ export class CategoryController {
       if (!id) {
         return res.status(400).json({ message: "ID requerido" });
       }
-      await this.service.deleteCategory(id);
+      await this.service.deleteCategory(id as string);
       return res
         .status(200)
         .json({ message: "Categoría eliminada correctamente" });

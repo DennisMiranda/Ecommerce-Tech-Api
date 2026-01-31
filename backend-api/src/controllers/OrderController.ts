@@ -36,7 +36,7 @@ export class OrderController {
           .status(400)
           .json(CustomResponse.error("O004", "Order ID is required"));
       }
-      const order = await this.service.getOrderById(id);
+      const order = await this.service.getOrderById(id as string);
 
       if (!order) {
         return res
@@ -64,7 +64,7 @@ export class OrderController {
           .status(400)
           .json(CustomResponse.error("O002", "User ID is required"));
       }
-      const orders = await this.service.getOrdersByUserId(userId);
+      const orders = await this.service.getOrdersByUserId(userId as string);
 
       return res
         .status(200)

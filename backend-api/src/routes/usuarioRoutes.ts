@@ -1,7 +1,7 @@
 import { Router } from 'express';
 import { UserControllers } from '../controllers/UsuarioControllers.js';
 import { verifyToken, authGuard } from '../middleware/verifyToken.js';
-const router = Router();
+const router:Router = Router();
 const controllers = new UserControllers();
 
 router.post('/auth', verifyToken, controllers.autenticarUsuario);

@@ -5,7 +5,7 @@ import { ProductControllers } from "../controllers/ProductControllers.js";
 // Middleware de Multer para manejo de imágenes
 const upload = multer({ storage: multer.memoryStorage() });
 
-const router = Router();
+const router:Router = Router();
 const controllers = new ProductControllers();
 
 router.post(

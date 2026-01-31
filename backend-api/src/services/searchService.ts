@@ -24,7 +24,7 @@ export class searchService {
     public async searchProductsByName(productName: string): Promise<
         {products: PartialProduct[], moreItems: boolean}> {
 
-        const itemsToFetch = 2;
+        const itemsToFetch = 4;
 
         // Traemos todos los productos ya que no encontre forma de extraer con where y partial match en Firestore
         const snapshot = await db.collection(this.collectionName).get();
@@ -37,7 +37,8 @@ export class searchService {
                 matched.push({
                     id: doc.id,
                     name: data.name,
-                    image: data.image
+                    image: data.image,
+                    price: data.price
                 });
             }
         });

@@ -40,7 +40,8 @@ export class CartControllers {
   };
   public getCartEnriched = async (req: Request, res: Response) => {
     try {
-      const { uid } = req.params;
+      const { uid } = req.params ;
+      const safeUid = uid as string;
       if (!uid) {
         return res
           .status(400)
@@ -48,7 +49,7 @@ export class CartControllers {
             CustomResponse.error("P001", "Se requieren el uid del usuario")
           );
       }
-      const cartSave = await this.cartService.getCartEnriched(uid);
+      const cartSave = await this.cartService.getCartEnriched(safeUid);
       if (!cartSave || cartSave.length == 0) {
         return res
           .status(404)
@@ -92,12 +93,13 @@ export class CartControllers {
   public deleteCart = async (req: Request, res: Response) => {
     try {
       const { uid } = req.params;
+      const safeUid = uid as string;
       if (!uid) {
         return res
           .status(400)
           .json(CustomResponse.error("P001", "Se requiere el uid "));
       }
-      await this.cartService.deleteCart(uid);
+      await this.cartService.deleteCart(safeUid);
       return res
         .status(202)
         .json(CustomResponse.success(uid, "Carrito eliminado correctamente"));

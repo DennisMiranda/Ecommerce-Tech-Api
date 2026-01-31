@@ -1,7 +1,7 @@
 import { Router } from "express";
 import { CategoryController } from "../controllers/CategoryController.js";
 
-const router = Router();
+const router:Router = Router();
 const controllers = new CategoryController();
 
 router.post("/category", controllers.createCategory);

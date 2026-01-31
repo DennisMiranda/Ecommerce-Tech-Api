@@ -2,7 +2,7 @@ import { Router } from "express";
 import { db } from "../config/firebase.js";
 import { OrderController } from "../controllers/OrderController.js";
 
-const router = Router();
+const router:Router = Router();
 const controllers = new OrderController(db);
 
 router.post("/order", controllers.createOrder);
